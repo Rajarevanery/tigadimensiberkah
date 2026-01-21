@@ -69,3 +69,5 @@ export const createUser = async (data: CreateUserPayload) => {
   const res = await api.post("/auth/user/create", data);
   return res.data;
 };
+
+

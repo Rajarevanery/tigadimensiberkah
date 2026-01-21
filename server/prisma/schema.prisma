@@ -18,6 +18,14 @@ enum Role {
   KARYAWAN
 }
 
+enum JenisPembayaran {
+  HARIAN
+  MINGGUAN
+  BULANAN
+  ARISAN
+}
+
+
 model User {
   id        String   @id @default(uuid()) @db.Uuid
   email     String   @unique
@@ -64,3 +72,17 @@ model UserWilayah {
   @@index([wilayahId])
   @@index([userId])
 }
+
+model Katalog { 
+  id        String   @id @default(uuid()) @db.Uuid
+  sku       String   @unique
+  nama      String
+  harga     Float
+  stok      Int
+  category  String
+  status    String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+

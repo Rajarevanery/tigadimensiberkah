@@ -8,6 +8,7 @@ import Dashboard from "./_webapp/pages/Dashboard";
 import ProtectedRoute from "./components/ProtectedRoute";
 import RoleProtectedRoute from "./components/RoleProtectedRoute";
 import AllKaryawan from "./_webapp/pages/karyawan/AllKaryawan";
+import AllKatalog from "./_webapp/pages/katalog/AllKatalog";
 
 function App() {
   return (
@@ -41,6 +42,7 @@ function App() {
 
             <Route element={<RoleProtectedRoute allowedRoles={["ADMIN"]} />}>
               <Route path="karyawan" element={<AllKaryawan />} />
+              <Route path="katalog" element={<AllKatalog />} />
             </Route>
           </Route>
         </Route>

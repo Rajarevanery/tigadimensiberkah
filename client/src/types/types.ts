@@ -38,3 +38,23 @@ export type CreateUserPayload = {
   role: string;
   wilayahId?: string[];
 };
+
+export type CreateKatalogPayload = {
+  sku: string;
+  nama: string;
+  harga: number;
+  stok: number;
+  category: string;
+};
+
+export type IKatalog = {
+  id: string;
+  sku: string;
+  nama: string;
+  harga: number;
+  stok: number;
+  category: string;
+  createdAt: string;
+  updatedAt: string;
+  status: string;
+};

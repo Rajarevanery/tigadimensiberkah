@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import type { CreateUserPayload, ILogin } from "../../types/types";
+import type { CreateUserPayload, ILogin, CreateKatalogPayload } from "../../types/types";
 import { createUser, loginUser, logoutUser } from "../../api/AuthApi";
+import { createKatalog } from "../../api/KatalogApi";
 
 export const useLogin = () => {
   const queryClient = useQueryClient();
@@ -35,3 +36,15 @@ export const useCreateUser = () => {
     },
   });
 };
+
+export const useCreateKatalog = () => {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (data: CreateKatalogPayload) => createKatalog(data),
+    onSuccess: () => {
+      queryClient.invalidateQueries({
+        queryKey: ["katalog"],
+      });
+    },
+  })
+}
